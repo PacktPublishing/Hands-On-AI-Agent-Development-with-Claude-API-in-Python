@@ -1,0 +1,1 @@
+Configure Claude's web search tool safely (max_uses, one domain filter) and turn a web-search response into an answer with numbered sources and a search report.

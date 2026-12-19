@@ -1,0 +1,34 @@
+Hints
+
+1. Start resolve_mcp_path by checking the requested string.
+   If is_absolute_request(requested) is True, raise
+   PathRejected("absolute path"). If ".." is in
+   path_components(requested), raise PathRejected("path traversal").
+
+2. Then build the path under root. Call .resolve() on both the
+   root and the candidate. If requested is "" or ".", the
+   candidate is the root itself. If the resolved candidate is not
+   inside the resolved root (resolved.relative_to(root) raises
+   ValueError), raise PathRejected("symlink escape").
+
+3. Reject ".." even when it would stay inside, for example
+   sub/../ranger_probe_bulletin.md. Do not normalize the dots
+   away and accept the path. The lecture rule is: any ".."
+   component is traversal.
+
+4. Tests use a temporary absolute path, not /etc/passwd, when
+   they check absolute-path refusal. Your function should treat
+   any absolute request the same way and never open that path.
+
+5. list_mcp_dir can call resolve_mcp_path, then iterdir(), then
+   skip any child where child.resolve().relative_to(root) raises.
+   Return sorted names.
+
+6. read_mcp_file should call resolve_mcp_path before it reads.
+   If resolve raises, do not open the file. Read with
+   encoding="utf-8".
+
+7. A useful check: reading
+   ../../users/alex/memories/citations.json must raise
+   PathRejected, and the returned value must not contain
+   "Alex prefers concise citations."

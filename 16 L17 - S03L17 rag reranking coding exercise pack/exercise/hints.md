@@ -1,0 +1,5 @@
+- Stage 2 only sees the top k. If you call `rerank` on every passage, `test_rerank_sees_only_the_top_k` fails.
+- `rescored.sort(key=lambda x: -x[0])` is stable, so ties keep the stage-1 order. You don't need a second key.
+- Build each `search_result` with `content: [{"type": "text", "text": p["text"]}]` and `citations: {"enabled": True}`.
+- `block.get("citations") or []` handles both a missing key and `None`.
+- `pack` should skip a passage that doesn't fit and continue, so a smaller later passage can still get in.

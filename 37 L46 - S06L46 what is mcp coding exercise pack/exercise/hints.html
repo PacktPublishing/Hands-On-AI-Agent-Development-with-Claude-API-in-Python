@@ -1,0 +1,8 @@
+<ul>
+<li>The Claude key is <code>input_schema</code>. Copy the JSON Schema from MCP's <code>inputSchema</code>.</li>
+<li><code>t.get(&quot;description&quot;) or &quot;&quot;</code> covers both a missing description and one that's empty or <code>None</code>.</li>
+<li>Join only content items whose <code>type</code> is <code>&quot;text&quot;</code>. An image (or anything else) is ignored.</li>
+<li>Check for <code>&quot;transport&quot;: &quot;sse&quot;</code> first. A config can have a <code>url</code> and still be the legacy SSE transport.</li>
+<li><code>&quot;command&quot;</code> means stdio, <code>&quot;url&quot;</code> means Streamable HTTP, and anything else raises <code>ValueError</code>.</li>
+<li>Tools are model-controlled, resources are application-driven, and prompts are user-controlled.</li>
+</ul>

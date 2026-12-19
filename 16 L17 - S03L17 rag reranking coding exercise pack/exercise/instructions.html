@@ -1,0 +1,21 @@
+<h2>Retrieve, Rerank, and Cite</h2>
+<p>In the lecture, a retriever can find the right passage and still rank it second. This exercise is the four helpers behind that pipeline: two-stage retrieve-then-rerank, Claude <code>search_result</code> blocks, citation sources, and packing into a budget. Everything works on plain dicts, so the tests run offline: no API key, no network, standard library only.</p>
+<p>A passage is a dict: <code>{&quot;source&quot;: &quot;kb://travel_policy.md#2&quot;, &quot;title&quot;: &quot;Travel policy&quot;, &quot;text&quot;: &quot;...&quot;}</code>. Ranked lists are <code>[(score, passage), ...]</code>, best first.</p>
+<p>Complete the four functions in <code>exercise.py</code>.</p>
+<h3>1. `two_stage(query, passages, retrieve, rerank, k, n)`</h3>
+<ul>
+<li>Call <code>retrieve(query, passages)</code>. It returns a ranked list <code>[(score, passage), ...]</code>.</li>
+<li>Keep only the top <code>k</code> passages.</li>
+<li>Call <code>rerank(query, text)</code> on <strong>only those k</strong> passages, using each passage's <code>&quot;text&quot;</code>.</li>
+<li>Return the best <code>n</code> as <code>[(rerank_score, passage), ...]</code>, best first.</li>
+<li>Ties keep the stage-1 order (Python's sort is stable).</li>
+</ul>
+<h3>2. `to_search_results(ranked)`</h3>
+<p>Return one Claude <code>search_result</code> block per passage, in the same order:</p>
+<p><code>{&quot;type&quot;: &quot;search_result&quot;, &quot;source&quot;, &quot;title&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;}], &quot;citations&quot;: {&quot;enabled&quot;: True}}</code></p>
+<p>Use the passage's <code>source</code>, <code>title</code>, and <code>text</code>.</p>
+<h3>3. `cited_sources(content)`</h3>
+<p><code>content</code> is the reply's list of block dicts. Return the unique <code>source</code> of every citation on the <strong>text</strong> blocks, in first-seen order. Skip non-text blocks. A missing or <code>None</code> <code>citations</code> list counts as empty.</p>
+<h3>4. `pack(ranked, budget, count_tokens)`</h3>
+<p>Walk the ranked list in order. Keep each passage whose <code>count_tokens(text)</code> still fits in <code>budget</code>. Skip one that doesn't fit and keep going. Return the kept <code>[(score, passage), ...]</code> list.</p>
+<p>You're done when all eight tests pass.</p>

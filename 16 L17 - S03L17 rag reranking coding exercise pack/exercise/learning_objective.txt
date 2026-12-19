@@ -1,0 +1,1 @@
+Wire two-stage retrieval, build search_result blocks with citations on, collect a reply's citation sources, and pack ranked passages into a token budget. Offline, no API key.

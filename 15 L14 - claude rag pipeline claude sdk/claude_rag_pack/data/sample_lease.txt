@@ -1,0 +1,39 @@
+SAMPLE COMMERCIAL LEASE (FICTIONAL)
+Prepared for a programming exercise. This document is not a real lease
+and does not describe a real property, person, or company.
+
+1. Parties
+This lease is made between North Harbor Properties LLC ("Landlord")
+and Cedar & Pine Books LLC ("Tenant").
+
+2. Issue Date
+The issue date of this lease is March 15, 2024.
+
+3. Premises
+Landlord leases to Tenant the first-floor retail space at 440 Harbor
+Street, Suite 100, known as the "Harbor Shop," containing approximately
+1,200 square feet.
+
+4. Term
+The term begins on April 1, 2024 and ends on March 31, 2027, unless
+ended earlier under this lease.
+
+5. Rent
+Base rent is $3,200 per month, due on the first business day of each
+month. A security deposit of $6,400 is due on the issue date.
+
+6. Use
+Tenant may use the premises only as a retail bookstore and cafe, and
+for office work that supports that use. Tenant may not store hazardous
+materials on the premises.
+
+7. Insurance
+Tenant shall keep commercial general liability insurance of at least
+$1,000,000 per occurrence during the term.
+
+8. Notices
+Notices to Landlord shall be sent to 12 Dock Road, Suite 400.
+Notices to Tenant shall be sent to the premises.
+
+9. Governing Law
+This lease is governed by the laws of the State of Washington.

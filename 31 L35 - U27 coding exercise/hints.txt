@@ -1,0 +1,31 @@
+Hints
+
+1. looks_like_user_memories_root should look at _parts_of(path).
+   If the last three parts are users, <id>, memories, and
+   validate_user_id(<id>) succeeds, return True. If the last two
+   parts are users, <id>, also return True. Anything else,
+   including the application data root, is False.
+
+2. validate_user_id raises PathRejected for an unsafe id. Catch
+   that and treat the path as not a user folder, rather than
+   letting the exception escape.
+
+3. MemoryStore.load should call looks_like_user_memories_root on
+   data_root first. If it is True, raise DataRootRejected with a
+   message that says data_root must be the application data root,
+   not a per-user memories folder. Do not list files. Then return
+   cls(user_id, data_root).
+
+4. The required failure case is MemoryStore.load("blair",
+   data/users/alex/memories). That must raise DataRootRejected.
+   Alex's citations.json must not be listed.
+
+5. MemoryStore.list_memories can return
+   load_memories(self.user_id, self.data_root). A missing folder
+   is already [] in that helper. Blair's store must not include
+   Alex's "Alex prefers concise citations." record.
+
+6. Persistence in this exercise is a fresh MemoryStore.load after
+   the write. You do not have to spawn a process. The lecture demo
+   does spawn a real new Python process; the tests here only need
+   a new store object reading from disk.

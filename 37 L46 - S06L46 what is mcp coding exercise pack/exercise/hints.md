@@ -1,0 +1,6 @@
+- The Claude key is `input_schema`. Copy the JSON Schema from MCP's `inputSchema`.
+- `t.get("description") or ""` covers both a missing description and one that's empty or `None`.
+- Join only content items whose `type` is `"text"`. An image (or anything else) is ignored.
+- Check for `"transport": "sse"` first. A config can have a `url` and still be the legacy SSE transport.
+- `"command"` means stdio, `"url"` means Streamable HTTP, and anything else raises `ValueError`.
+- Tools are model-controlled, resources are application-driven, and prompts are user-controlled.

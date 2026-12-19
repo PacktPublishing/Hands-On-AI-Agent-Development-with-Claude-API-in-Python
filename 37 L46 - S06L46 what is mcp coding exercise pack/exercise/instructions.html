@@ -1,0 +1,19 @@
+<h2>Bridge MCP to Claude Tool Use</h2>
+<p>Your app is the MCP host. This exercise is the four small functions that sit between an MCP server and Claude. Everything works on plain dicts, so the tests run offline: no API key, no network, standard library only. You don't need to install the MCP SDK.</p>
+<p>Complete the four functions in <code>exercise.py</code>.</p>
+<h3>1. `to_claude_tools(mcp_tools)`</h3>
+<p>MCP <code>tools/list</code> entries (<code>{&quot;name&quot;, &quot;description&quot;, &quot;inputSchema&quot;}</code>) become Claude tool definitions (<code>{&quot;name&quot;, &quot;description&quot;, &quot;input_schema&quot;}</code>). A missing description becomes <code>&quot;&quot;</code>.</p>
+<h3>2. `to_tool_result(tool_use_id, mcp_result)`</h3>
+<p>An MCP <code>tools/call</code> result (<code>{&quot;content&quot;: [...], &quot;isError&quot;: bool}</code>) becomes a Claude <code>tool_result</code> block:</p>
+<p><code>{&quot;type&quot;: &quot;tool_result&quot;, &quot;tool_use_id&quot;: ..., &quot;content&quot;: &lt;text&gt;, &quot;is_error&quot;: ...}</code></p>
+<p>Join the <code>text</code> items with <code>&quot;\n&quot;</code>, ignore other content types, and carry <code>isError</code> over as <code>is_error</code> (missing = <code>False</code>).</p>
+<h3>3. `pick_transport(config)`</h3>
+<p>A server config with <code>&quot;command&quot;</code> is <code>&quot;stdio&quot;</code>. One with an <code>&quot;url&quot;</code> is <code>&quot;streamable-http&quot;</code>. If it asks for <code>&quot;transport&quot;: &quot;sse&quot;</code>, raise <code>ValueError</code> (HTTP+SSE is the legacy transport, replaced by Streamable HTTP in the 2025-03-26 spec). Anything else: <code>ValueError</code>.</p>
+<h3>4. `who_controls(primitive)`</h3>
+<ul>
+<li><code>&quot;tools&quot;</code> -&gt; <code>&quot;model&quot;</code></li>
+<li><code>&quot;resources&quot;</code> -&gt; <code>&quot;application&quot;</code></li>
+<li><code>&quot;prompts&quot;</code> -&gt; <code>&quot;user&quot;</code></li>
+<li>Unknown: <code>ValueError</code></li>
+</ul>
+<p>You're done when all eight tests pass.</p>

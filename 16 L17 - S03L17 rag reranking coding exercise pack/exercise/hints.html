@@ -1,0 +1,7 @@
+<ul>
+<li>Stage 2 only sees the top k. If you call <code>rerank</code> on every passage, <code>test_rerank_sees_only_the_top_k</code> fails.</li>
+<li><code>rescored.sort(key=lambda x: -x[0])</code> is stable, so ties keep the stage-1 order. You don't need a second key.</li>
+<li>Build each <code>search_result</code> with <code>content: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: p[&quot;text&quot;]}]</code> and <code>citations: {&quot;enabled&quot;: True}</code>.</li>
+<li><code>block.get(&quot;citations&quot;) or []</code> handles both a missing key and <code>None</code>.</li>
+<li><code>pack</code> should skip a passage that doesn't fit and continue, so a smaller later passage can still get in.</li>
+</ul>

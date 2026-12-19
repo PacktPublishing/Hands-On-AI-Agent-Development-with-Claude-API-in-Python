@@ -1,0 +1,8 @@
+[
+  {"id": "history_in_messages", "bucket": "conversation_history", "survives_restart": false},
+  {"id": "retrieved_policy_chunks", "bucket": "retrieved_snippets", "survives_restart": false},
+  {"id": "saved_preference_file", "bucket": "persistent_app_memory", "survives_restart": true},
+  {"id": "cache_control_prefix", "bucket": "prompt_cache", "survives_restart": false},
+  {"id": "token_budget", "bucket": "context_window", "survives_restart": false},
+  {"id": "compacted_summary", "bucket": "conversation_history", "survives_restart": false}
+]

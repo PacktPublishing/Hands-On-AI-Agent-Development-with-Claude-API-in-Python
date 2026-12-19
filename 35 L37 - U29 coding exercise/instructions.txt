@@ -1,0 +1,47 @@
+U29 Coding Exercise: A local read-only MCP server
+
+In this lecture your Python process is the MCP client, and a
+read-only server is rooted at:
+
+    data/mcp_sources/
+
+You can read ranger_probe_bulletin.md, which contains the phrase
+"Replace the dust cap after every logging run." Listing that root
+does not show Alex's memories under data/users/. A path such as
+../../users/alex/memories/citations.json is rejected.
+
+This exercise is offline. There is no API key, no network, and no
+mcp package. The tests build a temporary data tree and call your
+functions directly, the same path policy the server uses.
+
+You will finish three functions in exercise.py.
+
+1. resolve_mcp_path(root, requested)
+
+   Return a resolved Path under root, or raise PathRejected.
+   Reject ".." as any path component, even if the path would stay
+   inside the root after normalizing. Reject absolute paths. After
+   following symlinks, reject any location that is not under root.
+
+   Helpers already written for you: is_absolute_request and
+   path_components.
+
+2. list_mcp_dir(root, requested=".")
+
+   Call resolve_mcp_path first. If the resolved path is a file,
+   return a one-item list with its name. If it is a directory,
+   return the sorted names of its entries. Skip any child whose
+   resolved path is not under root.
+
+3. read_mcp_file(root, requested)
+
+   Call resolve_mcp_path first. Read the file as UTF-8 text and
+   return it. A refused path must raise PathRejected and must not
+   return the file's contents.
+
+run_client(root) is already written. It calls read_mcp_file on
+ranger_probe_bulletin.md and returns the text. The tests check
+that the acceptance phrase is in that result.
+
+Done when evaluate.py passes all tests. Standard library only. No
+network.

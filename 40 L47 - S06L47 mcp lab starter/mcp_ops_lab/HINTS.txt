@@ -1,0 +1,11 @@
+1. A function becomes an MCP tool when you decorate it: put @mcp.tool() on the line above def. The type hints (host: str) become the tool's JSON Schema, and the docstring becomes its description.
+2. disk_status: check >= 90 first, then >= 80, otherwise "ok". The order matters.
+3. check_disk: for an unknown host, raise ToolError("Unknown host ..."). The SDK turns it into a result with is_error=True, so the client (and Claude) can recover instead of crashing.
+4. A resource template uses a URI with a placeholder: @mcp.resource("runbook://{topic}"). The {topic} part is passed to your function as the topic argument.
+5. A prompt is a reusable template a user picks: @mcp.prompt(title="Triage a host"). Return a string that names the host and mentions check_disk and runbook://disk.
+6. In client.py, Client(SERVER) launches ops_server.py as a subprocess and talks MCP over its stdin/stdout. Use it as: async with Client(SERVER) as client: ...
+7. client.list_tools() returns a result whose .tools is a list; each tool has a .name.
+8. client.call_tool("check_disk", {"host": host}) returns a result with .is_error and .content. Join the .text of the items whose .type is "text".
+9. Don't print() inside the server: in a stdio server, stdout carries the protocol. Log to stderr if you need to.
+10. Old tutorials import FastMCP from mcp.server.fastmcp. In mcp 2.x it's from mcp.server import MCPServer.
+11. Run one group of checks at a time: python3 -m pytest -q -k Task2 (or Task3, Task4).

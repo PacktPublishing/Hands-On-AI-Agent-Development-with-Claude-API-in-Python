@@ -1,0 +1,1 @@
+Map MCP tools and results onto Claude tool use, pick stdio or Streamable HTTP, and say who controls tools, resources, and prompts. Offline, no API key.

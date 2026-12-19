@@ -1,0 +1,43 @@
+U28 Coding Exercise: Expiry, deletion, and secret filtering
+
+U27 stored expires_at on a MemoryRecord and did not filter on it.
+In this exercise you skip expired records when listing, delete a
+memory file, and block a synthetic secret from being written.
+
+The only token this exercise uses is:
+
+    sk-ant-dummy-not-real
+
+It is not a real key. Do not paste a real credential into a memory
+record or into this file.
+
+This exercise is offline. There is no API key and no network. Every
+write is under a temporary data root provided by the tests.
+
+write_unfiltered, load_memories, and the path helpers are already
+written. You will finish three pieces in exercise.py.
+
+1. is_expired(record, now=None)
+
+   Return True if record.expires_at is in the past, or equal to now.
+   None or a date in the future is not expired. An unparseable
+   timestamp should be treated as not expired. parse_utc() is
+   already written. Tests pass an explicit now.
+
+2. MemoryStore.list_memories(now=None) and MemoryStore.delete(name)
+
+   list_memories must return only records that are not expired. An
+   expired file stays on disk until you delete it. delete(name)
+   should call delete_memory: resolve the path, return True if a
+   file was removed, and return False if it was already missing.
+
+3. contains_secret(text) and write_memory(...)
+
+   contains_secret is True when text contains DUMMY_SECRET or an
+   sk-ant- token (SECRET_RE is already compiled). assert_safe_to_write
+   should raise SecretRejected when that is true. write_memory must
+   call assert_safe_to_write before writing. If the filter raises,
+   write nothing.
+
+Done when evaluate.py passes all tests. Standard library only. No
+network.

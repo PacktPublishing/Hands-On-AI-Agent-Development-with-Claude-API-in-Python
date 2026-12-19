@@ -1,0 +1,78 @@
+{
+  "_note": "A trimmed, illustrative web-search response (encrypted fields shortened). For offline study only.",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 6120,
+    "output_tokens": 148,
+    "server_tool_use": {
+      "web_search_requests": 1
+    }
+  },
+  "content": [
+    {
+      "type": "text",
+      "text": "I'll check Anthropic's docs."
+    },
+    {
+      "type": "server_tool_use",
+      "id": "srvtoolu_01",
+      "name": "web_search",
+      "input": {
+        "query": "Claude web search tool pricing max_uses"
+      }
+    },
+    {
+      "type": "web_search_tool_result",
+      "tool_use_id": "srvtoolu_01",
+      "content": [
+        {
+          "type": "web_search_result",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#pricing",
+          "title": "Web search tool: Pricing - Claude Docs",
+          "encrypted_content": "EqgfCioIARgBIiQ3...",
+          "page_age": "November 2026"
+        },
+        {
+          "type": "web_search_result",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool",
+          "title": "Web search tool - Claude Docs",
+          "encrypted_content": "EvEKCioIARgBIiQ0...",
+          "page_age": null
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "\n\nWeb search is billed at $10 per 1,000 searches, plus standard token costs.",
+      "citations": [
+        {
+          "type": "web_search_result_location",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#pricing",
+          "title": "Web search tool: Pricing - Claude Docs",
+          "encrypted_index": "Eo8BCioI...",
+          "cited_text": "On the Claude API, web search costs $10 USD per 1,000 searches, plus standard token costs for search-generated content."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": " The max_uses parameter caps how many searches Claude can run in one request.",
+      "citations": [
+        {
+          "type": "web_search_result_location",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool",
+          "title": "Web search tool - Claude Docs",
+          "encrypted_index": "Eo9BCioI...",
+          "cited_text": "The max_uses parameter limits the number of searches in a single turn."
+        },
+        {
+          "type": "web_search_result_location",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#pricing",
+          "title": "Web search tool: Pricing - Claude Docs",
+          "encrypted_index": "Eo7BCioI...",
+          "cited_text": "Each web search counts as one use, regardless of the number of results returned."
+        }
+      ]
+    }
+  ]
+}

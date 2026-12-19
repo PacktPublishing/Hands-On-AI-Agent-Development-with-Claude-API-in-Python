@@ -1,0 +1,29 @@
+Hints
+
+1. is_expired should return False when expires_at is None or
+   missing. Use parse_utc to turn the timestamp into a datetime,
+   and compare it to now (or datetime.now(timezone.utc) if now
+   was not passed). If parse_utc raises, return False. A
+   timestamp equal to now is expired: use <=.
+
+2. list_memories can start from load_memories(self.user_id,
+   self.data_root) and drop any record for which is_expired
+   is True. Do not delete the expired file here. The file stays
+   on disk until delete is called.
+
+3. delete_memory should call resolve_memory_path first. If the
+   resolved path does not exist, return False. If it exists and
+   is a file, unlink it and return True. Do not touch another
+   user's folder.
+
+4. contains_secret can check whether DUMMY_SECRET is in the text,
+   and whether SECRET_RE.search(text) finds a match. Empty text
+   is not a secret.
+
+5. assert_safe_to_write should raise SecretRejected with a
+   message that says the text contains a secret and will not be
+   written. write_memory must call it on record.text before
+   write_unfiltered. If it raises, no file is created.
+
+6. The dummy token is sk-ant-dummy-not-real. It is synthetic.
+   Never paste a real credential into a memory record.

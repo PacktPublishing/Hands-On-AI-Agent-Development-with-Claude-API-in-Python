@@ -1,0 +1,8 @@
+1. Prices are USD per million tokens, so divide the weighted token sum by 1_000_000.
+2. thinking_tokens use the output price. On the real API, thinking is already inside usage.output_tokens; in this lab it is a separate field so you have to add it.
+3. cache_read_input_tokens use prices["cache_read"] (a fraction of the input price). cache_creation_input_tokens use prices["cache_write"].
+4. batch=True multiplies the whole bill by (1 - BATCH_DISCOUNT), i.e. half off. That includes thinking and cache tokens.
+5. usage may be a dict or an object with the same field names (like the SDK usage object). Use .get on a dict and getattr on an object; missing fields are 0.
+6. output_share is (output + thinking) dollars divided by the full non-batch bill. Return 0.0 if the bill is 0.
+7. job_shape: return "output-heavy" if output_share is greater than 0.5, otherwise "input-heavy".
+8. No pytest available? python3 -m unittest -v tests.test_cost_shapes runs the same checks.

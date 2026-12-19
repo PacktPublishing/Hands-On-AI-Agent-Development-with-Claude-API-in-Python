@@ -1,0 +1,5 @@
+- Check `allowed_domains and blocked_domains` before you build the dict. Empty lists are falsy, so they're skipped for free.
+- `True` is an `int` in Python, so reject `bool` explicitly if you want to be strict. The tests use `0`, `-1`, `"3"` and `2.5`.
+- For citations, keep a `url -> number` dict plus a `sources` list. Collect one block's numbers in a small list and skip any number already in it.
+- `block.get("citations") or []` handles both a missing key and `None`.
+- For the report, chain `.get(..., {})` calls so a missing `server_tool_use` gives you `0`.

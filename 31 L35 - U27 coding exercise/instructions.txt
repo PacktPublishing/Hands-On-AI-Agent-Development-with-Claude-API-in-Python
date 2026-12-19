@@ -1,0 +1,42 @@
+U27 Coding Exercise: Restart and user isolation
+
+U26 wrote a MemoryRecord under a per-user root:
+
+    data/users/<id>/memories/
+
+In this exercise you wrap that store in MemoryStore so a preference
+survives a fresh load, and so Blair cannot list Alex's files. If you
+accidentally pass Alex's folder as data_root when user_id is blair,
+the load is refused.
+
+This exercise is offline. There is no API key and no network. Every
+write is under a temporary data root provided by the tests.
+
+write_memory, load_memories, and the path helpers are already
+written. You will finish three pieces in exercise.py.
+
+1. looks_like_user_memories_root(path)
+
+   Return True if the path (after resolve(), following symlinks)
+   is a per-user folder: it ends with users/<id> or
+   users/<id>/memories, where <id> is a valid user id. The
+   application data root must return False.
+
+   A helper already written for you: _parts_of(path), which returns
+   the resolved path parts. validate_user_id is also available.
+
+2. MemoryStore.load(user_id, data_root)
+
+   If looks_like_user_memories_root(data_root) is true, raise
+   DataRootRejected and do not list any files. Otherwise return a
+   MemoryStore bound to that user, whose folder is always
+   data_root/users/<user_id>/memories/.
+
+3. MemoryStore.list_memories()
+
+   Return a list of MemoryRecord values for this user only. You can
+   call load_memories(self.user_id, self.data_root). A missing
+   folder is []. Do not return another user's files.
+
+Done when evaluate.py passes all tests. Standard library only. No
+network.
